@@ -23,6 +23,7 @@ AI agents are moving from chat to actions that change code, customer data, finan
 - Polished product landing page for the founding thesis.
 - Browser-only receipt generator using the Web Crypto API and SHA-256.
 - Deterministic evidence hash and receipt hash.
+- Local counterfactual rehearsal that estimates blast radius, detects undo/approval signals, and blocks weak reversibility.
 - JSON export for incident review or downstream ingestion.
 - No network calls, credentials, analytics, or customer data collection.
 
