@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08111f">
   <meta name="description" content="ProofMesh creates verifiable receipts for AI agent actions — evidence, policy context, and rollback metadata in one portable record.">
+  <meta property="og:title" content="ProofMesh — Trust receipts for autonomous software">
+  <meta property="og:description" content="Rehearse an AI agent action before it executes. Capture evidence, blast radius, and a reversible proof receipt.">
+  <meta property="og:type" content="website">
   <title>ProofMesh — Trust receipts for autonomous software</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -70,6 +73,24 @@
     <section id="thesis" class="shell thesis">
       <div><p class="eyebrow">Founder thesis</p><h2>Autonomy without accountability is just <em>untracked risk.</em></h2></div>
       <div class="thesis-points"><p><b>01 /</b> ProofMesh is not another dashboard: it is a pre-execution rehearsal layer that makes an agent prove reversibility before it acts.</p><p><b>02 /</b> A receipt is the smallest unit that lets a human, a company, and another agent verify an action.</p><p><b>03 /</b> Start with high-friction workflows—release gates, customer data, finance ops—where proof already has budget.</p></div>
+    </section>
+
+    <section class="shell section how-section">
+      <div class="section-heading"><p class="eyebrow">How it works</p><h2>From intent to <em>evidence.</em></h2><p>ProofMesh is designed to sit at the last responsible moment before an agent touches a real system.</p></div>
+      <div class="how-grid">
+        <article class="how-step"><span>01 / CAPTURE</span><h3>Describe the intended action</h3><p>The agent submits its actor, target, risk, evidence, and proposed recovery path before the tool call.</p></article>
+        <article class="how-step"><span>02 / REHEARSE</span><h3>Test the failure path</h3><p>ProofMesh models partial completion, estimates blast radius, and checks whether the undo contract covers it.</p></article>
+        <article class="how-step"><span>03 / ATTEST</span><h3>Issue a portable receipt</h3><p>Only a passing action receives a ready-to-execute receipt. Humans, systems, and later agents can verify it.</p></article>
+      </div>
+    </section>
+
+    <section class="shell section faq-section">
+      <div class="section-heading"><p class="eyebrow">Founder FAQ</p><h2>Trust needs <em>clear edges.</em></h2></div>
+      <div class="faq-list">
+        <details open><summary>Is ProofMesh another observability dashboard?</summary><p>No. Observability explains what already happened. ProofMesh is a pre-execution rehearsal and receipt layer that asks whether an action is reversible before it runs.</p></details>
+        <details><summary>Does the browser demo send data anywhere?</summary><p>No. The current MVP runs locally in the browser, uses Web Crypto for hashing, and does not send prompts, evidence, or receipts to a server.</p></details>
+        <details><summary>What would the first paid product be?</summary><p>An SDK and hosted ledger for high-friction workflows such as release gates, customer-data exports, and finance operations, with adapters for common agent runtimes.</p></details>
+      </div>
     </section>
 
     <section class="cta shell"><div><p class="eyebrow">Founding design partners</p><h2>Make your first agent <em>auditable.</em></h2><p>We are looking for teams running agents in production who want receipts before they scale autonomy.</p></div><a class="button primary" href="mailto:founders@proofmesh.ai?subject=ProofMesh%20design%20partner">Request a pilot</a></section>
