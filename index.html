@@ -15,17 +15,17 @@
 <body>
   <header class="nav shell">
     <a class="brand" href="#top" aria-label="ProofMesh home"><span class="brand-mark">◈</span><span>Proof<b>Mesh</b></span></a>
-    <nav aria-label="Main navigation"><a href="#why">Why now</a><a href="#demo">Live proof</a><a href="#product">Product</a><a class="nav-cta" href="mailto:founders@proofmesh.ai?subject=ProofMesh%20pilot">Join pilot</a></nav>
+    <nav aria-label="Main navigation"><a href="#why">Why now</a><a href="#demo">Live proof</a><a href="#trace">Trace</a><a class="nav-cta" href="mailto:founders@proofmesh.ai?subject=ProofMesh%20pilot">Join pilot</a></nav>
   </header>
 
   <main id="top">
     <section class="hero shell">
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> ProofMesh · founding product</p>
-        <h1>AI can act.<br><em>Proof makes it safe.</em></h1>
-        <p class="lede">ProofMesh creates a tamper-evident receipt for every agent action: what happened, why it was allowed, what evidence was used, and how to undo it.</p>
+        <h1>Rehearse every agent action <em>before it runs.</em></h1>
+        <p class="lede">ProofMesh captures intent, simulates counterfactual outcomes, and issues a verifiable attestation before an AI agent touches production.</p>
         <div class="actions"><a class="button primary" href="#demo">Generate a proof receipt</a><a class="button ghost" href="#thesis">Read the thesis</a></div>
-        <div class="trust-row"><span>Local-first SDK</span><span>Open receipt format</span><span>Human approval ready</span></div>
+        <div class="trust-row"><span>Policy-aware</span><span>Replayable traces</span><span>Auditable attestations</span></div>
       </div>
       <div class="hero-card" aria-label="Example agent proof receipt">
         <div class="card-top"><span class="status-dot"></span><span>AGENT ACTION RECEIPT</span><code>proof_01J9…</code></div>
@@ -68,6 +68,18 @@
         <article><span>03</span><h3>Integrity chain</h3><p>Link receipts with tamper-evident hashes so an incident responder can reconstruct the decision path in seconds.</p></article>
         <article><span>04</span><h3>Undo contract</h3><p>Attach a snapshot or compensating action before execution. Automation becomes reversible by design, not by hope.</p></article>
         <article><span>05</span><h3>Counterfactual rehearsal</h3><p>Before execution, simulate the action’s blast radius and require proof that the proposed undo path actually closes it.</p></article>
+      </div>
+    </section>
+
+    <section id="trace" class="shell section trace-section">
+      <div class="section-heading"><p class="eyebrow">Execution trace</p><h2>See the decision, not just the <em>result.</em></h2><p>Every rehearsal keeps the policy, environment snapshot, blocked paths, and final attestation together.</p></div>
+      <div class="trace-grid">
+        <article class="panel policy-card"><div class="card-top"><span>POLICY BOUNDARY</span><span class="tag warning">DENY</span></div><pre><code>policy "no-delete-raw" {
+  effect    = "deny"
+  actions   = ["s3:DeleteObject"]
+  resources = ["s3://raw/*"]
+}</code></pre><p>Unsafe paths are blocked in simulation before they touch production.</p></article>
+        <article class="panel trace-card"><div class="card-top"><span>TRACE 7f3a…c9d2</span><span class="tag safe">SAFE</span></div><div class="timeline"><p><b>01</b> Intent captured <small>10:21:14Z</small></p><p><b>02</b> Environment snapshotted <small>10:21:15Z</small></p><p><b>03</b> Counterfactuals replayed <small>10:21:16Z</small></p><p class="blocked"><b>04</b> Delete raw logs blocked <small>policy denied</small></p><p class="passed"><b>05</b> Attestation issued <small>10:21:17Z</small></p></div></article>
       </div>
     </section>
 
