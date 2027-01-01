@@ -1,16 +1,16 @@
-# Cellar Proof
+# ProofMesh
 
-> **Live demo:** [suryandugy-glitch.github.io/Cellar-Proof](https://suryandugy-glitch.github.io/Cellar-Proof/) · **Repository:** [github.com/suryandugy-glitch/Cellar-Proof](https://github.com/suryandugy-glitch/Cellar-Proof)
+> **Live demo:** [suryandugy-glitch.github.io/ProofMesh](https://suryandugy-glitch.github.io/ProofMesh/) · **Repository:** [github.com/suryandugy-glitch/ProofMesh](https://github.com/suryandugy-glitch/ProofMesh)
 
 ## Trust receipts for autonomous software
 
-Cellar Proof is a working browser MVP for a new Cellar startup thesis: every AI-agent action should produce a portable, tamper-evident receipt containing the actor, requested action, policy context, evidence, and recovery metadata.
+ProofMesh is a working browser MVP for a new startup thesis: every AI-agent action should produce a portable, tamper-evident receipt containing the actor, requested action, policy context, evidence, and recovery metadata.
 
-**One-line pitch:** Cellar Proof is the evidence layer for agentic software—receipts before autonomy scales.
+**One-line pitch:** ProofMesh is the evidence layer for agentic software—receipts before autonomy scales.
 
 ## Why this could be a company
 
-AI agents are moving from chat to actions that change code, customer data, finances, and operations. Logs answer *what happened* after an incident; they rarely preserve the exact evidence and policy decision that made the action permissible. Cellar Proof turns that decision into a small protocol that can travel across agent frameworks and vendors.
+AI agents are moving from chat to actions that change code, customer data, finances, and operations. Logs answer *what happened* after an incident; they rarely preserve the exact evidence and policy decision that made the action permissible. ProofMesh turns that decision into a small protocol that can travel across agent frameworks and vendors.
 
 ## MVP in this repository
 
@@ -46,9 +46,9 @@ Start with engineering and operations teams running agents in high-friction work
 
 This MVP hashes a receipt in the browser; it is not a production signing service, a compliance certification, or proof that an action was safe. Production work must add key management, server-side authorization, replay protection, retention controls, and independent security review.
 
-## Cellar
+## Independence
 
-Cellar Proof is a Cellar Studio founding product experiment. It builds on the evidence-first ideas in [Cellar Guard](https://github.com/suryandugy-glitch/Cellar-Studio), [Cellar Relay](https://github.com/suryandugy-glitch/Cellar-Relay), and [AgentLedger](https://github.com/suryandugy-glitch/AgentLedger).
+ProofMesh is a standalone startup concept and is not a Cellar Studio product or subsidiary. It was informed by prior experiments in agent safety and auditability, but has its own brand, roadmap, and repository.
 
 ## License
 
