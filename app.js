@@ -1,7 +1,9 @@
 const form = document.querySelector('#proof-form');
 const receipt = document.querySelector('#receipt');
 const status = document.querySelector('#proof-status');
+const summary = document.querySelector('#rehearsal-summary');
 const download = document.querySelector('#download');
+const copy = document.querySelector('#copy');
 let latest = null;
 
 async function digest(value) {
@@ -31,8 +33,11 @@ form.addEventListener('submit', async event => {
   body.integrity = 'sha256';
   latest = body;
   status.textContent = body.rehearsal.decision === 'rehearsal_passed' ? 'Receipt generated · rehearsal passed' : 'Receipt generated · rehearsal blocked';
+  summary.textContent = `${body.rehearsal.decision === 'rehearsal_passed' ? 'PASS' : 'BLOCK'} · ${body.rehearsal.blast_radius} · undo coverage: ${body.rehearsal.undo_coverage}`;
+  summary.className = `rehearsal-summary ${body.rehearsal.decision === 'rehearsal_passed' ? 'passed' : 'blocked'}`;
   receipt.textContent = JSON.stringify(body, null, 2);
   download.disabled = false;
+  copy.disabled = false;
 });
 
 download.addEventListener('click', () => {
@@ -43,3 +48,25 @@ download.addEventListener('click', () => {
   link.click();
   URL.revokeObjectURL(url);
 });
+
+copy.addEventListener('click', async () => {
+  if (!latest) return;
+  await navigator.clipboard.writeText(JSON.stringify(latest, null, 2));
+  copy.textContent = 'Copied';
+  setTimeout(() => { copy.textContent = 'Copy receipt'; }, 1400);
+});
+
+const scenarios = {
+  export: { agent: 'release-bot', action: 'publish customer export', risk: 'Medium', evidence: 'schema check passed\nsecret scan passed\nowner approved\nsnapshot ready' },
+  delete: { agent: 'cleanup-agent', action: 'delete raw production logs', risk: 'High', evidence: 'retention request received\nsecret scan passed' },
+  payout: { agent: 'finance-agent', action: 'send vendor payout', risk: 'High', evidence: 'invoice matched\nowner approved\nrollback transaction prepared' }
+};
+
+document.querySelectorAll('[data-scenario]').forEach(button => button.addEventListener('click', () => {
+  const scenario = scenarios[button.dataset.scenario];
+  document.querySelector('#agent').value = scenario.agent;
+  document.querySelector('#action').value = scenario.action;
+  document.querySelector('#risk').value = scenario.risk;
+  document.querySelector('#evidence').value = scenario.evidence;
+  form.requestSubmit();
+}));

@@ -54,9 +54,10 @@
           <label>Requested action<input id="action" value="publish export" autocomplete="off"></label>
           <label>Risk level<select id="risk"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
           <label>Evidence<textarea id="evidence" rows="4">schema check passed\nsecret scan passed\nowner approved</textarea></label>
+          <div class="scenario-row" aria-label="Load an example scenario"><span>Try a scenario</span><button type="button" class="scenario" data-scenario="export">Safe export</button><button type="button" class="scenario" data-scenario="delete">Blocked delete</button><button type="button" class="scenario" data-scenario="payout">High-risk payout</button></div>
           <button class="button primary" type="submit">Generate receipt + rehearse</button>
         </form>
-        <div class="panel output" aria-live="polite"><div class="output-head"><span class="status-dot"></span><span id="proof-status">Ready to prove</span></div><pre id="receipt">Submit an action to generate a portable receipt.</pre><button class="button ghost" id="download" type="button" disabled>Download JSON</button></div>
+        <div class="panel output" aria-live="polite"><div class="output-head"><span class="status-dot"></span><span id="proof-status">Ready to prove</span></div><div id="rehearsal-summary" class="rehearsal-summary">No rehearsal yet · choose an action to begin.</div><pre id="receipt">Submit an action to generate a portable receipt.</pre><div class="output-actions"><button class="button ghost" id="download" type="button" disabled>Download JSON</button><button class="button ghost" id="copy" type="button" disabled>Copy receipt</button></div></div>
       </div>
     </section>
 
