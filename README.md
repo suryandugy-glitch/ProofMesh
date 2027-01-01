@@ -8,6 +8,12 @@ ProofMesh is a working browser MVP for a new startup thesis: every AI-agent acti
 
 **One-line pitch:** ProofMesh is the evidence layer for agentic software—receipts before autonomy scales.
 
+## Differentiation thesis
+
+The market already has agent observability, governance dashboards, and audit-log products. ProofMesh should not compete by becoming another dashboard. Its focused wedge is **counterfactual proof**: before a high-impact agent action executes, ProofMesh asks what could break, what evidence justifies the action, and whether the proposed undo path actually closes the blast radius. The receipt records that rehearsal alongside the action, so a reviewer can inspect not only what happened, but what the system proved would happen if it went wrong.
+
+This is a product thesis, not a claim that no competitor exists. The moat has to come from the open receipt format, a growing library of reversible-action simulations, and a dataset of failure-to-recovery patterns that generic observability tools do not capture.
+
 ## Why this could be a company
 
 AI agents are moving from chat to actions that change code, customer data, finances, and operations. Logs answer *what happened* after an incident; they rarely preserve the exact evidence and policy decision that made the action permissible. ProofMesh turns that decision into a small protocol that can travel across agent frameworks and vendors.
@@ -37,10 +43,10 @@ Start with engineering and operations teams running agents in high-friction work
 ## Roadmap
 
 1. SDK adapters for OpenAI Agents, LangGraph, and MCP tool calls.
-2. Policy decision and human-approval fields with signed attestations.
-3. Append-only ledger with independent verification and search.
-4. Rollback adapters for files, database writes, and release systems.
-5. Team workspace with incident timelines and compliance exports.
+2. Counterfactual rehearsal engine for files, database writes, releases, and customer-data operations.
+3. Policy decision and human-approval fields with signed attestations.
+4. Append-only ledger with independent verification and search.
+5. Rollback adapters plus a team workspace for incident timelines and compliance exports.
 
 ## Honest boundaries
 
