@@ -24,6 +24,7 @@ AI agents are moving from chat to actions that change code, customer data, finan
 - Browser-only receipt generator using the Web Crypto API and SHA-256.
 - Deterministic evidence hash and receipt hash.
 - Local counterfactual rehearsal that estimates blast radius, detects undo/approval signals, and blocks weak reversibility.
+- Environment-snapshot language for deterministic replay and future SDK integrations.
 - JSON export for incident review or downstream ingestion.
 - No network calls, credentials, analytics, or customer data collection.
 
