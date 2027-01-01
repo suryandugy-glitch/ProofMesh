@@ -4,7 +4,34 @@ const status = document.querySelector('#proof-status');
 const summary = document.querySelector('#rehearsal-summary');
 const download = document.querySelector('#download');
 const copy = document.querySelector('#copy');
+const vaultList = document.querySelector('#vault-list');
+const vaultSearch = document.querySelector('#vault-search');
+const vaultFilter = document.querySelector('#vault-filter');
+const vaultExport = document.querySelector('#vault-export');
+const vaultClear = document.querySelector('#vault-clear');
 let latest = null;
+let vault = JSON.parse(localStorage.getItem('proofmesh-receipts') || '[]');
+
+function renderVault() {
+  const query = vaultSearch.value.trim().toLowerCase();
+  const filter = vaultFilter.value;
+  const items = vault.filter(item => (filter === 'all' || item.rehearsal.decision === filter) && (!query || `${item.actor} ${item.action} ${item.rehearsal.decision}`.toLowerCase().includes(query)));
+  vaultList.innerHTML = items.length ? items.map(item => `<button class="vault-item" type="button" data-receipt="${item.receipt_id}"><span><b>${item.action}</b><small>${item.actor} · ${new Date(item.created_at).toLocaleString()}</small></span><strong class="${item.rehearsal.decision === 'rehearsal_passed' ? 'vault-pass' : 'vault-block'}">${item.rehearsal.decision === 'rehearsal_passed' ? 'PASSED' : 'BLOCKED'}</strong></button>`).join('') : '<div class="vault-empty">No receipts match this filter.</div>';
+  vaultList.querySelectorAll('[data-receipt]').forEach(button => button.addEventListener('click', () => {
+    const item = vault.find(receipt => receipt.receipt_id === button.dataset.receipt);
+    if (!item) return;
+    latest = item;
+    status.textContent = 'Receipt loaded from local vault';
+    summary.textContent = `${item.rehearsal.decision === 'rehearsal_passed' ? 'PASS' : 'BLOCK'} · ${item.rehearsal.blast_radius} · undo coverage: ${item.rehearsal.undo_coverage}`;
+    summary.className = `rehearsal-summary ${item.rehearsal.decision === 'rehearsal_passed' ? 'passed' : 'blocked'}`;
+    receipt.textContent = JSON.stringify(item, null, 2);
+    download.disabled = false;
+    copy.disabled = false;
+    document.querySelector('#demo').scrollIntoView({ behavior: 'smooth' });
+  }));
+}
+
+renderVault();
 
 async function digest(value) {
   const bytes = new TextEncoder().encode(value);
@@ -32,6 +59,9 @@ form.addEventListener('submit', async event => {
   body.receipt_hash = await digest(JSON.stringify(body));
   body.integrity = 'sha256';
   latest = body;
+  vault = [body, ...vault.filter(item => item.receipt_id !== body.receipt_id)].slice(0, 25);
+  localStorage.setItem('proofmesh-receipts', JSON.stringify(vault));
+  renderVault();
   status.textContent = body.rehearsal.decision === 'rehearsal_passed' ? 'Receipt generated · rehearsal passed' : 'Receipt generated · rehearsal blocked';
   summary.textContent = `${body.rehearsal.decision === 'rehearsal_passed' ? 'PASS' : 'BLOCK'} · ${body.rehearsal.blast_radius} · undo coverage: ${body.rehearsal.undo_coverage}`;
   summary.className = `rehearsal-summary ${body.rehearsal.decision === 'rehearsal_passed' ? 'passed' : 'blocked'}`;
@@ -70,3 +100,18 @@ document.querySelectorAll('[data-scenario]').forEach(button => button.addEventLi
   document.querySelector('#evidence').value = scenario.evidence;
   form.requestSubmit();
 }));
+
+[vaultSearch, vaultFilter].forEach(control => control.addEventListener('input', renderVault));
+vaultExport.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(vault, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = Object.assign(document.createElement('a'), { href: url, download: 'proofmesh-vault.json' });
+  link.click();
+  URL.revokeObjectURL(url);
+});
+vaultClear.addEventListener('click', () => {
+  if (!vault.length || !confirm('Clear all locally stored ProofMesh receipts?')) return;
+  vault = [];
+  localStorage.removeItem('proofmesh-receipts');
+  renderVault();
+});

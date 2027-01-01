@@ -15,7 +15,7 @@
 <body>
   <header class="nav shell">
     <a class="brand" href="#top" aria-label="ProofMesh home"><span class="brand-mark">◈</span><span>Proof<b>Mesh</b></span></a>
-    <nav aria-label="Main navigation"><a href="#why">Why now</a><a href="#demo">Live proof</a><a href="#trace">Trace</a><a class="nav-cta" href="mailto:founders@proofmesh.ai?subject=ProofMesh%20pilot">Join pilot</a></nav>
+    <nav aria-label="Main navigation"><a href="#why">Why now</a><a href="#demo">Live proof</a><a href="#vault">Vault</a><a href="#trace">Trace</a><a class="nav-cta" href="mailto:founders@proofmesh.ai?subject=ProofMesh%20pilot">Join pilot</a></nav>
   </header>
 
   <main id="top">
@@ -59,6 +59,12 @@
         </form>
         <div class="panel output" aria-live="polite"><div class="output-head"><span class="status-dot"></span><span id="proof-status">Ready to prove</span></div><div id="rehearsal-summary" class="rehearsal-summary">No rehearsal yet · choose an action to begin.</div><pre id="receipt">Submit an action to generate a portable receipt.</pre><div class="output-actions"><button class="button ghost" id="download" type="button" disabled>Download JSON</button><button class="button ghost" id="copy" type="button" disabled>Copy receipt</button></div></div>
       </div>
+    </section>
+
+    <section id="vault" class="shell section vault-section">
+      <div class="section-heading"><p class="eyebrow">Local receipt vault</p><h2>Keep a private trail of <em>rehearsals.</em></h2><p>Receipts stay in this browser until you export them. Search your local history by agent, action, or result.</p></div>
+      <div class="vault-toolbar"><input id="vault-search" placeholder="Search receipts…" autocomplete="off"><select id="vault-filter" aria-label="Filter receipts"><option value="all">All results</option><option value="rehearsal_passed">Passed only</option><option value="rehearsal_blocked">Blocked only</option></select><button class="button ghost" id="vault-export" type="button">Export vault</button><button class="button ghost danger" id="vault-clear" type="button">Clear local vault</button></div>
+      <div id="vault-list" class="vault-list"><div class="vault-empty">No local receipts yet. Run a scenario above to create your first private record.</div></div>
     </section>
 
     <section id="product" class="shell section" >
