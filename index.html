@@ -43,14 +43,14 @@
     </section>
 
     <section id="demo" class="shell proof-section">
-      <div class="section-heading"><p class="eyebrow">Interactive founding demo</p><h2>Turn an agent action into a <em>receipt.</em></h2><p>Change the action, risk, or evidence. The browser creates a deterministic hash chain locally—no data leaves this page.</p></div>
+      <div class="section-heading"><p class="eyebrow">Interactive founding demo</p><h2>Rehearse the failure before you <em>ship the action.</em></h2><p>ProofMesh creates a receipt and runs a local counterfactual rehearsal: blast radius, undo coverage, and a pass/block decision. No data leaves this page.</p></div>
       <div class="demo-grid">
         <form class="panel controls" id="proof-form">
           <label>Agent name<input id="agent" value="release-bot" autocomplete="off"></label>
           <label>Requested action<input id="action" value="publish export" autocomplete="off"></label>
           <label>Risk level<select id="risk"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
           <label>Evidence<textarea id="evidence" rows="4">schema check passed\nsecret scan passed\nowner approved</textarea></label>
-          <button class="button primary" type="submit">Generate receipt</button>
+          <button class="button primary" type="submit">Generate receipt + rehearse</button>
         </form>
         <div class="panel output" aria-live="polite"><div class="output-head"><span class="status-dot"></span><span id="proof-status">Ready to prove</span></div><pre id="receipt">Submit an action to generate a portable receipt.</pre><button class="button ghost" id="download" type="button" disabled>Download JSON</button></div>
       </div>

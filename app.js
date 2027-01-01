@@ -10,15 +10,27 @@ async function digest(value) {
   return [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
+function rehearse(action, risk, evidence) {
+  const text = `${action} ${evidence.join(' ')}`.toLowerCase();
+  const hasUndoSignal = /(rollback|undo|restore|backup|snapshot|compensat|transaction)/.test(text);
+  const hasApproval = /(approv|owner|review|human|sign)/.test(text);
+  const riskWeight = { Low: 1, Medium: 2, High: 3 }[risk] || 2;
+  const blastRadius = riskWeight === 3 ? 'multi-system or irreversible customer impact' : riskWeight === 2 ? 'one workflow with downstream side effects' : 'contained single-system change';
+  const undoCoverage = hasUndoSignal ? (hasApproval ? 'strong' : 'partial') : 'missing';
+  const decision = hasUndoSignal && (riskWeight < 3 || hasApproval) ? 'rehearsal_passed' : 'rehearsal_blocked';
+  return { method: 'proofmesh-counterfactual-v1', hypothetical_failure: `If “${action}” fails after partial completion`, blast_radius: blastRadius, undo_coverage: undoCoverage, decision, next_step: decision === 'rehearsal_passed' ? 'Attach receipt before execution' : 'Add a tested rollback or human approval before execution' };
+}
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const evidence = document.querySelector('#evidence').value.split('\n').map(item => item.trim()).filter(Boolean);
   const body = { version: 1, receipt_id: `proof_${Date.now().toString(36)}`, actor: document.querySelector('#agent').value.trim() || 'unnamed-agent', action: document.querySelector('#action').value.trim() || 'unknown-action', risk: document.querySelector('#risk').value, evidence, created_at: new Date().toISOString() };
+  body.rehearsal = rehearse(body.action, body.risk, evidence);
   body.evidence_hash = await digest(evidence.join('\n'));
   body.receipt_hash = await digest(JSON.stringify(body));
   body.integrity = 'sha256';
   latest = body;
-  status.textContent = 'Receipt generated · chain intact';
+  status.textContent = body.rehearsal.decision === 'rehearsal_passed' ? 'Receipt generated · rehearsal passed' : 'Receipt generated · rehearsal blocked';
   receipt.textContent = JSON.stringify(body, null, 2);
   download.disabled = false;
 });
