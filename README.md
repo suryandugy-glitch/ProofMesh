@@ -25,7 +25,12 @@ AI agents are moving from chat to actions that change code, customer data, finan
 - Deterministic evidence hash and receipt hash.
 - Local counterfactual rehearsal that estimates blast radius, detects undo/approval signals, and blocks weak reversibility.
 - Environment-snapshot language for deterministic replay and future SDK integrations.
+- Private browser-local receipt vault with search, pass/block filters, reload, and JSON export.
 - JSON export for incident review or downstream ingestion.
+
+## Free implementation stack
+
+ProofMesh stays dependency-light and deploys on free GitHub Pages. When the product grows, the UI can adopt free creator-maintained building blocks without vendor lock-in: [Tabler Icons](https://github.com/tabler/tabler-icons) for MIT-licensed SVG iconography, [Lucide](https://github.com/lucide-icons/lucide) for ISC-licensed interface icons, and [Chart.js](https://github.com/chartjs/Chart.js) for MIT-licensed trace analytics. The current MVP deliberately uses native HTML/CSS/JavaScript so the demo remains portable and fast.
 - No network calls, credentials, analytics, or customer data collection.
 
 ## Run locally
