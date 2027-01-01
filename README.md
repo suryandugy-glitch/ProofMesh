@@ -1,5 +1,7 @@
 # Cellar Proof
 
+> **Live demo:** [suryandugy-glitch.github.io/Cellar-Proof](https://suryandugy-glitch.github.io/Cellar-Proof/) · **Repository:** [github.com/suryandugy-glitch/Cellar-Proof](https://github.com/suryandugy-glitch/Cellar-Proof)
+
 ## Trust receipts for autonomous software
 
 Cellar Proof is a working browser MVP for a new Cellar startup thesis: every AI-agent action should produce a portable, tamper-evident receipt containing the actor, requested action, policy context, evidence, and recovery metadata.
